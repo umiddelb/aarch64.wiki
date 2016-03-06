@@ -34,5 +34,8 @@ sudo make modules_install INSTALL_MOD_PATH=../rootfs
 sudo make firmware_install INSTALL_MOD_PATH=../rootfs
 sudo make headers_install INSTALL_HDR_PATH=../rootfs/usr
 kver=`make kernelrelease`
+sudo mkdir ../rootfs/lib/modules/${kver}/kernel/extramodules
+sudo cp ../mali.ko ../rootfs/lib/modules/${kver}/kernel/extramodules
+sudo depmod -b ../rootfs ${kver}
 sudo tar --numeric-owner -C ../rootfs -cJpf ../linux-${kver}-p64.tar.xz boot usr lib
 ```
