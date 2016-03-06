@@ -1,3 +1,5 @@
+# Build Linux kernel
+
 ```
 #!/bin/sh
 set -ex
@@ -9,8 +11,28 @@ make sun50iw1p1smp_linux_defconfig
 make clean
 make -j 4 Image sun50i-a64-pine64-plus.dtb modules
 ../mkbootimg --kernel arch/arm64/boot/Image --base 0x40000000 --kernel_offset 0x01080000 --board Pine64 --pagesize 2048 -o arch/arm64/boot/kernel.img
+```
+
+# Install Linux kernel on local system
+
+```
 sudo cp arch/arm64/boot/dts/sun50i-a64-pine64-plus.dtb arch/arm64/boot/kernel.img /boot
 sudo make modules_install
 sudo make firmware_install
 sudo make headers_install INSTALL_HDR_PATH=/usr
+```
+
+# Create Linux kernel tar archive
+
+```
+sudo rm -rf ../rootfs
+sudo mkdir -p ../rootfs/boot
+sudo mkdir -p ../rootfs/lib
+sudo mkdir -p ../rootfs/usr
+sudo cp arch/arm64/boot/dts/sun50i-a64-pine64-plus.dtb arch/arm64/boot/kernel.img ../rootfs/boot
+sudo make modules_install INSTALL_MOD_PATH=../rootfs
+sudo make firmware_install INSTALL_MOD_PATH=../rootfs
+sudo make headers_install INSTALL_HDR_PATH=../rootfs/usr
+kver=`make kernelrelease`
+sudo tar --numeric-owner -C ../rootfs -cJpf ../linux-${kver}-p64.tar.xz boot usr lib
 ```
