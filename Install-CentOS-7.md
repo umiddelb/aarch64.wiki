@@ -1,9 +1,8 @@
-#Download rootfs image
+##Download rootfs image
 
     curl -sSL http://mirror.centos.org/altarch/7/isos/aarch64/CentOS-aarch64.img.xz | unxz > CentOS-aarch64.img
 
-#Compile C2 kernel with xfs support (enabled in latest HK C2 kernel sources)
-
+##Compile C2 kernel with xfs support (enabled in latest HK C2 kernel sources)
 ```
 git clone --depth 1 --single-branch -b odroidc2-3.14.y https://github.com/hardkernel/linux.git
 cd linux
@@ -29,12 +28,12 @@ sudo rm config-${kver}
 sudo cp /boot/kernel.d/test/* /media/boot/
 ```
 
-#Install parted
+##Reboot
 
+##Install parted
     sudo apt-get install -y parted
 
-#Get partition offsets
-
+##Get partition offsets
 ```
 $ /sbin/parted -s CentOS-aarch64.img unit b print
 Model:  (file)
@@ -50,23 +49,21 @@ Number  Start        End           Size         File system  Name               
  4      2622488576B  12479102975B  9856614400B  xfs          Linux filesystem
 ```
 
-#Initialize loopback device
-
+##Initialize loopback device
     sudo losetup -o $((2622488576)) /dev/loop4 CentOS-aarch64.img
 
-#Mount CentOS rootfs
-
+##Mount CentOS rootfs
     sudo mount -t xfs /dev/loop4 /mnt
 
-#Copy rootfs contents to destination device
+##Copy rootfs contents to destination device
 ```
 cd /mnt
 sudo find . | sudo cpio -dump /media/target
 ```
 
-#Nuke root password in `/media/target/etc/shadow`
+##Nuke root password in `/media/target/etc/shadow`
 
-#Modify `/media/target/etc/fstab`
+##Modify `/media/target/etc/fstab`
 ```
 
 #
@@ -80,7 +77,7 @@ UUID=71a042a2-9217-473a-bf77-b3cce24f3668 /                       ext4     defau
 ```
 
 
-#Install BSP C2 kernel
+##Install BSP C2 kernel
 ```
 cd linux
 sudo mkdir -p /media/target/boot/kernel.d/odroid-c2_3.14.29
