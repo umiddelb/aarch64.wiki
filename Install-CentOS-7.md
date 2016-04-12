@@ -2,7 +2,7 @@
 
     curl -sSL http://mirror.centos.org/altarch/7/isos/aarch64/CentOS-aarch64.img.xz | unxz > CentOS-aarch64.img
 
-##Compile C2 kernel with xfs support (enabled in latest HK C2 kernel sources)
+##Compile C2 BSP kernel with xfs support (enabled in latest HK C2 kernel sources)
 ```
 git clone --depth 1 --single-branch -b odroidc2-3.14.y https://github.com/hardkernel/linux.git
 cd linux
