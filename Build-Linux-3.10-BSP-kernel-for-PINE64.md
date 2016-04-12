@@ -5,8 +5,7 @@
 set -ex
 git clone --depth 1 --single-branch -b pine64-hacks-1.2 https://github.com/longsleep/linux-pine64
 cd linux-pine64
-curl -sSL https://github.com/longsleep/build-pine64-image/raw/master/blobs/pine64.dts > linux-pine64/arch/arm64/boot/dts/sun50i-a64-pine64-plus.dts
-cd linux-pine64
+curl -sSL https://github.com/longsleep/build-pine64-image/raw/master/blobs/pine64.dts > arch/arm64/boot/dts/sun50i-a64-pine64-plus.dts
 make sun50iw1p1smp_linux_defconfig
 make clean
 make -j 4 Image sun50i-a64-pine64-plus.dtb modules
