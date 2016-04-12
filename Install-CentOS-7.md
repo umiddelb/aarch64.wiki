@@ -97,4 +97,4 @@ sudo mv uInitrd-${kver} /media/target/boot/kernel.d/odroid-c2_3.14.29/uInitrd
 sudo rm config-${kver}
 ```
 
-##Reboot to Centos and have fun
+##Reboot to CentOS 7 and have fun
