@@ -30,10 +30,10 @@ sudo cp /boot/kernel.d/test/* /media/boot/
 
 ##Reboot
 
-##Install parted
-    sudo apt-get install -y parted
+##Install parted & kpartx
+    sudo apt-get install -y parted kpartx
 
-##Get partition offsets
+##Examine the CentOS image
 ```
 $ /sbin/parted -s CentOS-aarch64.img unit b print
 Model:  (file)
@@ -50,10 +50,10 @@ Number  Start        End           Size         File system  Name               
 ```
 
 ##Initialize loopback device
-    sudo losetup -o $((2622488576)) /dev/loop4 CentOS-aarch64.img
+    sudo kpartx -g -a -v CentOS-aarch64.img
 
 ##Mount CentOS rootfs
-    sudo mount -t xfs /dev/loop4 /mnt
+    sudo mount -t xfs /dev/mapper/loop0p4 /mnt
 
 ##Copy rootfs contents to destination device
 ```
