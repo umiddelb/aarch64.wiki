@@ -98,3 +98,26 @@ sudo rm config-${kver}
 ```
 
 ##Reboot to CentOS 7 and have fun
+
+##Post processing
+```
+#before reboot
+passwd root
+adduser -c '' centos
+usermod -aG adm,cdrom,wheel,dialout centos
+passwd centos
+
+#after reboot
+timedatectl set-timezone Europe/Berlin
+localectl set-locale LANG=en_GB.UTF-8
+hostnamectl set-hostname c2 --static
+yum update
+yum clean all
+
+#to be translated
+i_base
+i_extra
+i_gcc
+i_kernel_odroid_c2
+c_fw_utils "/dev/mmcblk0 0xB4000 0x8000"
+```
