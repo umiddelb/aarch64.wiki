@@ -101,11 +101,24 @@ sudo rm config-${kver}
 
 ##Post processing
 ```
-timedatectl set-timezone Europe/Berlin
-localectl set-locale LANG=en_GB.UTF-8
-hostnamectl set-hostname c2 --static
+sudo timedatectl set-timezone Europe/Berlin
+sudo localectl set-locale LANG=en_GB.UTF-8
+sudo hostnamectl set-hostname c2 --static
+sudo hostnamectl set-hostname "ODROID-C2" --pretty
 yum update
+yum install -y dtc iw screen sysfsutils usbutils wget
+curl -o uboot-tools-2016.03-5.fc24.aarch64.rpm  ftp://fr2.rpmfind.net/linux/fedora-secondary/updates/testing/24/aarch64/uboot-tools-2016.03-5.fc24.aarch64.rpm
+rpm -i uboot-tools-2016.03-5.fc24.aarch64.rpm
 yum clean all
+
+# Ubuntu/Debian packages missing in CentOS 7, but present in f23/f24 
+- most
+- ntfs-3g
+- wireless-tools
+
+# Ubuntu/Debian packages completely missing
+- exfat-utils
+- exfat-fuse (?) 
 
 #to be translated
 i_base
