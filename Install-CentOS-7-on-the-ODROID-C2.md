@@ -116,7 +116,6 @@ sudo echo 'gpgcheck=1' >>/etc/yum.repos.d/Fedora24Repo.repo
 sudo echo 'gpgkey=https://getfedora.org/static/030D5AED.txt' >>/etc/yum.repos.d/Fedora24Repo.repo
 
 sudo yum install -y gcc most ntfs-3g uboot-tools --enablerepo=warning:fedora24
-sudo yum install -y gcc cpufrequtils --enablerepo=warning:fedora23
 sudo mv /etc/fw_env.config /etc/fw_env.config.rpmdefault
 echo "/dev/mmcblk0 0xB4000 0x8000" > /etc/fw_env.config
 yum clean all
