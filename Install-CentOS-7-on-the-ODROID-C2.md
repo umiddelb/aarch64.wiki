@@ -105,25 +105,29 @@ sudo timedatectl set-timezone Europe/Berlin
 sudo localectl set-locale LANG=en_GB.UTF-8
 sudo hostnamectl set-hostname c2 --static
 sudo hostnamectl set-hostname "ODROID-C2" --pretty
-yum update
-yum install -y dtc iw screen sysfsutils usbutils wget
-curl -o uboot-tools-2016.03-5.fc24.aarch64.rpm  ftp://fr2.rpmfind.net/linux/fedora-secondary/updates/testing/24/aarch64/uboot-tools-2016.03-5.fc24.aarch64.rpm
-rpm -i uboot-tools-2016.03-5.fc24.aarch64.rpm
+sudo yum update
+sudo yum install -y bc dtc iw lzop rcs screen sysfsutils usbutils wget
+
+sudo echo '[warning:fedora24]' >/etc/yum.repos.d/Fedora24Repo.repo
+sudo echo 'name=fedora' >>/etc/yum.repos.d/Fedora24Repo.repo
+sudo echo 'mirrorlist=http://mirrors.fedoraproject.org/mirrorlist?repo=fedora-24&arch=$basearch' >>/etc/yum.repos.d/Fedora24Repo.repo
+sudo echo 'enabled=0' >>/etc/yum.repos.d/Fedora24Repo.repo
+sudo echo 'gpgcheck=1' >>/etc/yum.repos.d/Fedora24Repo.repo
+sudo echo 'gpgkey=https://getfedora.org/static/030D5AED.txt' >>/etc/yum.repos.d/Fedora24Repo.repo
+
+sudo yum install -y gcc most ntfs-3g uboot-tools --enablerepo=warning:fedora24
+sudo yum install -y gcc cpufrequtils --enablerepo=warning:fedora23
+sudo mv /etc/fw_env.config /etc/fw_env.config.rpmdefault
+echo "/dev/mmcblk0 0xB4000 0x8000" > /etc/fw_env.config
 yum clean all
 
-# Ubuntu/Debian packages missing in CentOS 7, but present in f23/f24 
-- most
-- ntfs-3g
+# Packages missing in CentOS 7, and messing up if installed from fc24 or fc23 
 - wireless-tools
 
-# Ubuntu/Debian packages completely missing
+# Packages completely missing
 - exfat-utils
 - exfat-fuse (?) 
 
 #to be translated
-i_base
-i_extra
-i_gcc
 i_kernel_odroid_c2
-c_fw_utils "/dev/mmcblk0 0xB4000 0x8000"
 ```
