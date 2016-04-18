@@ -127,6 +127,4 @@ yum clean all
 - exfat-utils
 - exfat-fuse (?) 
 
-#to be translated
-i_kernel_odroid_c2
 ```
