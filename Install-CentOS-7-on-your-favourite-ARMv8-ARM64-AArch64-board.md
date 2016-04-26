@@ -1,0 +1,64 @@
+With the beginning of 2016 the first affordable ARM64 single board computers became available to the public. While playing with Ubuntu, Debian and Archlinux I was courious to know how much effort would it talke to get CentOS 7 up and running on my [ODROID-C2](http://www.hardkernel.com/main/products/prdt_info.php) and my [Pine64](https://www.pine64.com/product). At the end if have automated this tasks, so you will be able to get your Docker enabled CentOS 7 within a couple of minutes. 
+
+## Step 1: Download the CentOS 7 AArch64 disk image
+
+The [Alternative Architecture Centos SIG](https://wiki.centos.org/SpecialInterestGroup/AltArch/AArch64) already prepared a [CentOS 7 disk image for ARM64 server boards]
+
+    curl -sSL http://mirror.centos.org/altarch/7/isos/aarch64/CentOS-aarch64.img.xz | unxz > CentOS-aarch64.img
+
+This image comes with all the bells and whistles (EFI boot loader, GPT partition table) which are usually not applicable to single board computers based on mobile or tablet SoCs.  
+
+## Step 2: Examine the CentOS image
+`parted` provides a look inside the CentOS disk image.
+ 
+```
+$ /sbin/parted -s CentOS-aarch64.img unit b print
+Model:  (file)
+Disk /home/debian/CentOS-aarch64.img: 12884901888B
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags:
+
+Number  Start        End           Size         File system  Name                  Flags
+ 1      1048576B     105906175B    104857600B   fat16        EFI System Partition  boot, esp
+ 2      105906176B   525336575B    419430400B   xfs          Linux filesystem
+ 3      525336576B   2622488575B   2097152000B               Linux swap
+ 4      2622488576B  12479102975B  9856614400B  xfs          Linux filesystem
+```
+
+If you wand to extract the file system contents, your kernel needs to have support for the XFS file system. You might need to compile your own XFS enabled Linux kernel. 
+
+## Step 3: Copy the rootfs contents to your destination device
+
+The `kpartx` utility helps you to set up appropriate loopback devices needed to access the partitions inside:
+
+	sudo kpartx -g -a -v CentOS-aarch64.img
+
+Now you are able to mount the AArch64 root file system ...
+
+	sudo mount -t xfs /dev/mapper/loop0p4 /mnt
+
+... and to copy the contents to your destination device:
+
+	cd /mnt
+	sudo find . | sudo cpio -dump /media/<target>
+
+You may want to wipe out the root user password in `/etc/shadow` in order to set a new root password afterwards. You need to modify the contents of `/media/<target>/etc/fstab` as well in order to reflect the UUID change (`sudo blkid` will tell you the right UUID).  
+
+ 
+## Step 4: Mix-in the SoC Bootloader and Linux kernel image
+
+Most ARM single board computers are shipped with a vendor specific bootloader (mostly u-boot) and Linux kernel image. You may take an existing Debian/Ubuntu/Archlinux disk image  and replace the root file system contents (but leaving the kernel image (`/boot`), the kernel modules (`/lib/modules`) and the firmware files (`/lib/firmware`) untouched). 
+
+## Step 5: Reboot to CentOS 7 and have fun
+
+After having rebooted into your CentOS 7 environment, you may perform some configuration changes, like:
+ 
+```
+sudo timedatectl set-timezone Europe/Berlin
+sudo localectl set-locale LANG=en_GB.UTF-8
+sudo hostnamectl set-hostname c2 --static
+sudo hostnamectl set-hostname "ODROID-C2" --pretty
+```
+
+# Automated setup proceure: [z2d](https://github.com/umiddelb/z2d)
