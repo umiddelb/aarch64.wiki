@@ -62,3 +62,21 @@ sudo hostnamectl set-hostname "ODROID-C2" --pretty
 ```
 
 # Automated setup procedure: [z2d](https://github.com/umiddelb/z2d)
+
+I've prepared a [github repository](https://github.com/umiddelb/z2d) containing a collection of scripts helping you to set up Ubuntu Core 16.04 / Debian 8 Jessie and CentOS 7 (and Docker) for various ARM devices.
+
+After cloning the repository you will find the scripts in the respective subdirectory, e.g. for the ODROID-C2, the set up is done on the ODROID-C2 via
+```
+$ git pull https://github.com/umiddelb/z2d
+$ cd z2d/odroid-c2
+$ vi centos-00.sh # adjust the target device
+$ sh centos-00.sh
+$ sh centos-01.sh
+$ sudo init 6 # reboot
+# login with user centos
+$ sudo bash
+# cd /
+# sh centos-03.sh
+```
+
+Note: For convenience reasons, this setup uses a [precompiled kernel image](https://www.dropbox.com/sh/l751jmswzr2v6o2/AADFOOTAojHvyUFxSxKSbCrya?dl=0) and extracts the root file system from an [archive](https://www.dropbox.com/sh/ta8fvg2sf6g6jd3/AADkU4XvfbUVb9x08WfOfT8sa?dl=0) created as described in step 3.
