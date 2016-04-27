@@ -2,7 +2,7 @@ With the beginning of 2016 the first affordable ARM64 single board computers bec
 
 ## Step 1: Download the CentOS 7 AArch64 disk image
 
-The [Alternative Architecture Centos SIG](https://wiki.centos.org/SpecialInterestGroup/AltArch/AArch64) already prepared a [CentOS 7 disk image for ARM64 server boards]
+The [Alternative Architecture Centos SIG](https://wiki.centos.org/SpecialInterestGroup/AltArch/AArch64) already prepared a [CentOS 7 disk image for ARM64 server boards](http://mirror.centos.org/altarch/7/isos/aarch64/CentOS-aarch64.img.xz):
 
     curl -sSL http://mirror.centos.org/altarch/7/isos/aarch64/CentOS-aarch64.img.xz | unxz > CentOS-aarch64.img
 
