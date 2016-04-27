@@ -72,7 +72,7 @@ $ cd z2d/odroid-c2
 $ vi centos-00.sh # adjust the target device
 $ sh centos-00.sh
 $ sh centos-01.sh
-$ sudo init 6 # reboot
+$ sudo init 6 # reboot into CentOS 7
 # login with user centos
 $ sudo bash
 # cd /
