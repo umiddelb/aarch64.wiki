@@ -26,7 +26,7 @@ Number  Start        End           Size         File system  Name               
  4      2622488576B  12479102975B  9856614400B  xfs          Linux filesystem
 ```
 
-If you wand to extract the file system contents, your kernel needs to have support for the XFS file system. You might need to compile your own XFS enabled Linux kernel. 
+If you wand to extract the file system contents, your kernel needs to have support for the XFS file system. You might need to [compile your own XFS enabled Linux kernel].(https://github.com/umiddelb/armhf/wiki/How-To-compile-a-custom-Linux-kernel-for-your-ARM-device)
 
 ## Step 3: Copy the rootfs contents to your destination device
 
