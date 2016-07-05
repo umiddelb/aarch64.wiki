@@ -13,8 +13,8 @@ Most boards still support u-boot only (no EFI support available at this time).
 
 - VFAT for u-boot environment (`/bootenv`, 4 M), (when needed, e.g. for the Pine64) 
 - EXT4 for boot partition (`/boot`, 128 M), (u-boot does not support XFS and VFAT doesn't support symbolic links), with journaling disabled 
-- XFS for root file system (for best compatibility), with MMC optimized journaling
-- Disable swap for MMC based devices (using ZRAM instead as an alternative)
+- XFS for root file system (instead of ext4), with MMC optimized journaling
+- Disable swap for MMC based devices (using ZRAM as an alternative)
 - MBR in favour of GPT (stock u-boot probably doesn't know much about GPT)
 
 ## Kernel
@@ -76,7 +76,7 @@ Something like Docker's `check-config.sh` would be very helpful. Boards which ha
 - extensive README (e.g. how to set-up graphic environment, install different roles/profiles)
 
 ## Organization:
-- GH Repos?
+- Git Repos?
 - CI (Jenkins, Travis, ...)?
 - QA? 
-- Collaboration with other initiatives, e.g. Armbian?
+- Collaboration with other initiatives like Armbian (e.g. for boot loader, BSP kernel and other HW related issues) ?
