@@ -47,7 +47,7 @@ Something like Docker's `check-config.sh` would be very helpful. Boards which ha
 
 ####multidevice kernel package (e.g. one package for all ARMv7 devices)
 - only for mainlined devices, for which the CentOS standard kernel is applicable 
-- QA effort?
+- CM/QA effort?
 
 ## Default settings
 - device tree (e.g. optimized for headless usage, saves RAM)
