@@ -15,7 +15,7 @@ Most boards still support u-boot only (no EFI support available at this time).
 - EXT4 for boot partition (`/boot`, 128 M), (u-boot does not support XFS and VFAT doesn't support symbolic links), with journaling disabled 
 - XFS for root file system (for best compatibility), with MMC optimized journaling
 - Disable swap for MMC based devices (using ZRAM instead as an alternative)
-- MBR in favour of GPT (stock u-boot probably doesn't know much abount GPT)
+- MBR in favour of GPT (stock u-boot probably doesn't know much about GPT)
 
 ## Kernel
 
