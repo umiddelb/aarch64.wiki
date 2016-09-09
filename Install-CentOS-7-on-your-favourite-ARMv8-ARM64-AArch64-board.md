@@ -1,6 +1,6 @@
 With the beginning of 2016 the first affordable ARM64 single board computers became available to the public. While playing with Ubuntu, Debian and Archlinux I was courious to know how much effort would it take to get CentOS 7 up and running on my [ODROID-C2](http://www.hardkernel.com/main/products/prdt_info.php) and my [Pine64](https://www.pine64.com/product). At the end if have automated this tasks, so you will be able to get your Docker enabled CentOS 7 within a couple of minutes. 
 
-_This post is a second revision you may find the first one in the GH history of this wiki article._
+_This post is a second revision you may find the first one in the GH revision history of this wiki article._
 
 ## Step 1: Download the CentOS 7 AArch64 userland tar archive
 
