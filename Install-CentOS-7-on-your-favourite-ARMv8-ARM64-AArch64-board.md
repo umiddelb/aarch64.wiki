@@ -4,9 +4,9 @@ _This post is a second revision you may find the first one in the [GH revision h
 
 ## Step 1: Download the CentOS 7 AArch64 userland tar archive
 
-The [Alternative Architecture Centos SIG](https://wiki.centos.org/SpecialInterestGroup/AltArch/AArch64) already prepared a tar archive containing a [CentOS 7 userland for ARM64 server boards](http://mirror.centos.org/altarch/7/isos/aarch64/CentOS-7-aarch64-rootfs-1606.tar.xz):
+The [Alternative Architecture Centos SIG](https://wiki.centos.org/SpecialInterestGroup/AltArch/AArch64) already prepared a tar archive containing a [CentOS 7 userland for ARM64 server boards](http://mirror.centos.org/altarch/7/isos/aarch64/CentOS-7-aarch64-rootfs-7.3.1611.tar.xz):
 
-    curl -sSL -o CentOS-7-aarch64-rootfs-1606.tar.xz http://mirror.centos.org/altarch/7/isos/aarch64/CentOS-7-aarch64-rootfs-1606.tar.xz
+    curl -sSL -o CentOS-7-aarch64-rootfs-7.3.1611.tar.xz http://mirror.centos.org/altarch/7/isos/aarch64/CentOS-7-aarch64-rootfs-7.3.1611.tar.xz
 
 
 ## Step 2: Prepare the target media with a formware-only disk image (SoC bootloader and Linux kernel image)
@@ -55,4 +55,4 @@ $ sudo bash
 # sh centos-03.sh
 ```
 
-Note: For convenience reasons, this setup uses a [precompiled kernel image](https://www.dropbox.com/s/c4fi5f3otpq4enm/linux-3.14.77-c2-g1d11191-dirty.tar.xz?dl=0), but you can of course [compile your own kernel](https://github.com/umiddelb/armhf/wiki/How-To-compile-a-custom-Linux-kernel-for-your-ARM-device#odroid-c2) from source.
+Note: For convenience reasons, this setup uses a [precompiled kernel image](https://www.dropbox.com/s/d5kqjuxnaime7m3/linux-3.14.79-c2-g58f19b0-dirty.tar.xz?dl=0), but you can of course [compile your own kernel](https://github.com/umiddelb/armhf/wiki/How-To-compile-a-custom-Linux-kernel-for-your-ARM-device#odroid-c2) from source.
